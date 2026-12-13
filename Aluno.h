@@ -5,10 +5,10 @@
 #include <stddef.h>
 
 #define ALUNO_CPF_TAM       12
-#define ALUNO_NOME_TAM      101
+#define ALUNO_NOME_TAM      50
 #define ALUNO_DATA_TAM      11
 #define ALUNO_TELEFONE_TAM  16
-#define ALUNO_EMAIL_TAM     101
+#define ALUNO_EMAIL_TAM     30
 #define ALUNO_CEP_TAM       10
 #define ALUNO_NUMERO_TAM    8
 

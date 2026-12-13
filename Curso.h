@@ -5,7 +5,7 @@
 #include <stddef.h>
 
 #define CURSO_NOME_TAM       51
-#define CURSO_DESCRICAO_TAM  1001
+#define CURSO_DESCRICAO_TAM  500
 #define CURSO_NIVEL_TAM      21
 #define CURSO_SITUACAO_TAM   21
 

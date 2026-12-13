@@ -7,10 +7,6 @@
 #include "Curso.h"
 #include "Instrumento.h"
 
-/* ============================================================================
- * FUNÇÕES AUXILIARES DE ENTRADA SEGURA
- * ============================================================================ */
-
 static void limpar_buffer(void) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {
@@ -48,10 +44,6 @@ static int ler_inteiro(const char *prompt) {
     }
 }
 
-/* ============================================================================
- * CALLBACKS VISITANTES PARA LISTAGEM (PADRÃO VISITOR DO .h)
- * ============================================================================ */
-
 static void imprimir_aluno(const Aluno *a, void *contexto) {
     size_t *contador = (size_t *)contexto;
     (*contador)++;
@@ -77,10 +69,6 @@ static void imprimir_instrumento(const Instrumento *inst, void *contexto) {
     printf("      Estado: %s | Situacao: %s\n",
            inst->estadoConservacao, inst->situacao);
 }
-
-/* ============================================================================
- * CARGA INICIAL DE DADOS REALISTAS DA ESCOLA DE MÚSICA
- * ============================================================================ */
 
 static void carregar_dados_iniciais(ListaAluno *alunos,
                                     ListaCurso *cursos,
@@ -121,9 +109,6 @@ static void carregar_dados_iniciais(ListaAluno *alunos,
     instrumento_inserir(instrumentos, &i4);
 }
 
-/* ============================================================================
- * SUBMENU: GERENCIAMENTO DE ALUNOS
- * ============================================================================ */
 
 static void menu_alunos(ListaAluno *lista) {
     int opcao;
@@ -220,10 +205,6 @@ static void menu_alunos(ListaAluno *lista) {
     } while (opcao != 0);
 }
 
-/* ============================================================================
- * SUBMENU: GERENCIAMENTO DE CURSOS
- * ============================================================================ */
-
 static void menu_cursos(ListaCurso *lista) {
     int opcao;
     do {
@@ -314,10 +295,6 @@ static void menu_cursos(ListaCurso *lista) {
         }
     } while (opcao != 0);
 }
-
-/* ============================================================================
- * SUBMENU: GERENCIAMENTO DE INSTRUMENTOS (ENTIDADE PRINCIPAL DO ACERVO)
- * ============================================================================ */
 
 static void menu_instrumentos(ListaInstrumento *lista) {
     int opcao;
@@ -452,16 +429,11 @@ static void menu_instrumentos(ListaInstrumento *lista) {
     } while (opcao != 0);
 }
 
-/* ============================================================================
- * PROGRAMA PRINCIPAL
- * ============================================================================ */
-
 int main(void) {
     ListaAluno *alunos = aluno_criar();
     ListaCurso *cursos = curso_criar();
     ListaInstrumento *instrumentos = instrumento_criar();
 
-    /* Verificação obrigatória de falha de alocação inicial */
     if (alunos == NULL || cursos == NULL || instrumentos == NULL) {
         fprintf(stderr, "[ERRO CRITICO] Falha ao alocar memoria para as estruturas do sistema.\n");
         aluno_destruir(alunos);
@@ -470,7 +442,6 @@ int main(void) {
         return EXIT_FAILURE;
     }
 
-    /* Carrega registros iniciais para simular um ambiente real da escola de música */
     carregar_dados_iniciais(alunos, cursos, instrumentos);
 
     int opcao;
@@ -508,7 +479,6 @@ int main(void) {
         }
     } while (opcao != 0);
 
-    /* Liberação integral da memória dinâmica antes de sair */
     aluno_destruir(alunos);
     curso_destruir(cursos);
     instrumento_destruir(instrumentos);

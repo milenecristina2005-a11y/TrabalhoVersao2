@@ -4,7 +4,6 @@
 
 #define CAPACIDADE_INICIAL 4
 
-/* Função auxiliar interna para expandir a capacidade do vetor dinâmico (fator 2x) */
 static bool instrumento_garantir_capacidade(ListaInstrumento *lista) {
     if (lista->quantidade < lista->capacidade) {
         return true;
@@ -21,7 +20,6 @@ static bool instrumento_garantir_capacidade(ListaInstrumento *lista) {
     return true;
 }
 
-/* Função auxiliar interna para busca sequencial pela chave primária numIdentificacao */
 static bool instrumento_encontrar_indice(const ListaInstrumento *lista,
                                          const char *numIdentificacao,
                                          size_t *indiceOut) {
@@ -69,12 +67,10 @@ void instrumento_destruir(ListaInstrumento *lista) {
 }
 
 bool instrumento_inserir(ListaInstrumento *lista, const Instrumento *instrumento) {
-    /* Valida ponteiros e chave primária não vazia */
     if (lista == NULL || instrumento == NULL || instrumento->numIdentificacao[0] == '\0') {
         return false;
     }
 
-    /* Garante unicidade da chave primária (tombamento/série) */
     if (instrumento_encontrar_indice(lista, instrumento->numIdentificacao, NULL)) {
         return false;
     }
@@ -83,7 +79,6 @@ bool instrumento_inserir(ListaInstrumento *lista, const Instrumento *instrumento
         return false;
     }
 
-    /* Inserção no final em O(1) amortizado */
     lista->dados[lista->quantidade] = *instrumento;
     lista->quantidade++;
     return true;
@@ -100,7 +95,6 @@ bool instrumento_remover(ListaInstrumento *lista, const char *numIdentificacao) 
         return false;
     }
 
-    /* Desloca os registros subsequentes uma posição para trás */
     for (size_t i = indice; i + 1 < lista->quantidade; i++) {
         lista->dados[i] = lista->dados[i + 1];
     }
@@ -134,7 +128,6 @@ bool instrumento_atualizar(ListaInstrumento *lista, const char *numIdentificacao
         return false;
     }
 
-    /* Evita conflito caso o número de identificação tenha sido alterado */
     if (strcmp(numIdentificacao, novosDados->numIdentificacao) != 0 &&
         instrumento_encontrar_indice(lista, novosDados->numIdentificacao, NULL)) {
         return false;

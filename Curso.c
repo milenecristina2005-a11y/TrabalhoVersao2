@@ -4,7 +4,6 @@
 
 #define CAPACIDADE_INICIAL 4
 
-/* Função auxiliar interna para dobrar a capacidade do vetor dinâmico quando cheio */
 static bool curso_garantir_capacidade(ListaCurso *lista) {
     if (lista->quantidade < lista->capacidade) {
         return true;
@@ -21,7 +20,6 @@ static bool curso_garantir_capacidade(ListaCurso *lista) {
     return true;
 }
 
-/* Função auxiliar interna para localizar o índice de um curso pelo idCurso */
 static bool curso_encontrar_indice(const ListaCurso *lista, int idCurso, size_t *indiceOut) {
     if (lista == NULL || idCurso <= 0) {
         return false;
@@ -67,12 +65,10 @@ void curso_destruir(ListaCurso *lista) {
 }
 
 bool curso_inserir(ListaCurso *lista, const Curso *curso) {
-    /* Validação de parâmetros e chave primária positiva */
     if (lista == NULL || curso == NULL || curso->idCurso <= 0 || curso->nome[0] == '\0') {
         return false;
     }
 
-    /* Impede duplicidade de ID_Curso */
     if (curso_encontrar_indice(lista, curso->idCurso, NULL)) {
         return false;
     }
@@ -96,7 +92,6 @@ bool curso_remover(ListaCurso *lista, int idCurso) {
         return false;
     }
 
-    /* Desloca os elementos à direita para preencher a lacuna */
     for (size_t i = indice; i + 1 < lista->quantidade; i++) {
         lista->dados[i] = lista->dados[i + 1];
     }
@@ -127,7 +122,6 @@ bool curso_atualizar(ListaCurso *lista, int idCurso, const Curso *novosDados) {
         return false;
     }
 
-    /* Impede colisão caso o ID seja modificado para um ID já existente */
     if (idCurso != novosDados->idCurso &&
         curso_encontrar_indice(lista, novosDados->idCurso, NULL)) {
         return false;
